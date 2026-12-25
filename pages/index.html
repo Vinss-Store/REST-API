@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link id="api-icon" rel="icon" href="/image/icon.png" type="image/png" />
+  <title>Vinss API'S</title>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <link rel="stylesheet" href="/tailwind.css" />
+  <style>
+    :root {
+      --bg-deep: #05070e;
+      --bg-surface: rgba(13, 18, 34, 0.65);
+      --border-glass: rgba(148, 163, 184, 0.14);
+      --accent-cyan: #22d3ee;
+      --accent-indigo: #6366f1;
+      --accent-violet: #a855f7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-deep);
+      color: #e2e8f0;
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Animated Canvas & Grid Background */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .cyber-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(99, 102, 241, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 35%, transparent 100%);
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(95px);
+      opacity: 0.38;
+      pointer-events: none;
+      z-index: 0;
+      will-change: transform;
+    }
+
+    .orb-1 {
+      width: 440px;
+      height: 440px;
+      background: radial-gradient(circle, #6366f1 0%, transparent 70%);
+      top: -120px;
+      left: -100px;
+      animation: floatOrb1 14s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, #22d3ee 0%, transparent 70%);
+      top: 28%;
+      right: -110px;
+      animation: floatOrb2 16s ease-in-out infinite alternate;
+    }
+
+    .orb-3 {
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, #a855f7 0%, transparent 70%);
+      bottom: -100px;
+      left: 30%;
+      animation: floatOrb3 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrb1 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(80px, 70px) scale(1.18); }
+    }
+
+    @keyframes floatOrb2 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-70px, -60px) scale(1.12); }
+    }
+
+    @keyframes floatOrb3 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(60px, -80px) scale(1.15); }
+    }
+
+    /* Animated Gradient Text */
+    .gradient-text {
+      background: linear-gradient(90deg, #e0f2fe, #22d3ee, #818cf8, #c084fc, #22d3ee, #e0f2fe);
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmerText 6s linear infinite;
+    }
+
+    @keyframes shimmerText {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 300% 50%; }
+    }
+
+    /* Glassmorphism Cards */
+    .glass-card {
+      position: relative;
+      background: var(--bg-surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glass);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.35), rgba(99, 102, 241, 0.12), rgba(168, 85, 247, 0.3));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-5px) scale(1.015);
+      border-color: rgba(34, 211, 238, 0.38);
+      box-shadow: 0 18px 42px rgba(34, 211, 238, 0.14), 0 0 0 1px rgba(99, 102, 241, 0.15);
+    }
+
+    .glass-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Primary & Secondary Animated Buttons */
+    .btn-glow {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+      background-size: 200% 200%;
+      animation: gradientMove 4s ease infinite;
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.28);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+
+    .btn-glow::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.6s ease;
+    }
+
+    .btn-glow:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 0 36px rgba(34, 211, 238, 0.45);
+    }
+
+    .btn-glow:hover::after {
+      left: 140%;
+    }
+
+    /* WhatsApp Promo Popup Modal */
+    .wa-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(2, 6, 17, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .wa-modal-backdrop.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .wa-modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(155deg, rgba(6, 78, 59, 0.45) 0%, rgba(11, 16, 32, 0.96) 45%, rgba(13, 18, 34, 0.97) 100%);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      border-radius: 1.5rem;
+      box-shadow: 0 30px 75px rgba(0, 0, 0, 0.72), 0 0 45px rgba(16, 185, 129, 0.2);
+      overflow: hidden;
+      transform: scale(0.86) translateY(28px);
+      opacity: 0;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    .wa-modal-backdrop.show .wa-modal-card {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+
+    .wa-modal-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -80%;
+      width: 60%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #34d399, #22d3ee, transparent);
+      animation: waSweep 3.4s ease-in-out infinite;
+    }
+
+    @keyframes waSweep {
+      0% { left: -60%; }
+      100% { left: 120%; }
+    }
+
+    .wa-pulse-ring {
+      position: relative;
+    }
+
+    .wa-pulse-ring::after {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 1.25rem;
+      border: 1.5px solid rgba(52, 211, 153, 0.55);
+      animation: waRing 2.2s ease-out infinite;
+    }
+
+    @keyframes waRing {
+      0% { transform: scale(0.92); opacity: 0.9; }
+      100% { transform: scale(1.22); opacity: 0; }
+    }
+
+    .btn-wa {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.38);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+
+    .btn-wa::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.6s ease;
+    }
+
+    .btn-wa:hover {
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 0 36px rgba(16, 185, 129, 0.58);
+    }
+
+    .btn-wa:hover::after {
+      left: 140%;
+    }
+
+    .btn-outline-glass {
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-outline-glass:hover {
+      transform: translateY(-2px) scale(1.03);
+      border-color: rgba(34, 211, 238, 0.6);
+      background: rgba(34, 211, 238, 0.12);
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.2);
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Entrance & Scroll Reveal Animations */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-enter {
+      opacity: 0;
+      animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .delay-1 { animation-delay: 0.12s; }
+    .delay-2 { animation-delay: 0.24s; }
+    .delay-3 { animation-delay: 0.36s; }
+    .delay-4 { animation-delay: 0.48s; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px) scale(0.98);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Status Pulse Dot */
+    .pulse-dot {
+      position: relative;
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 9999px;
+      background: #10b981;
+      box-shadow: 0 0 12px #10b981;
+    }
+
+    .pulse-dot::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      border: 2px solid #10b981;
+      animation: pingRing 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes pingRing {
+      0% { transform: scale(0.8); opacity: 0.9; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    /* Floating Icon Micro-Animation */
+    .float-slow {
+      animation: floatIcon 3.5s ease-in-out infinite;
+    }
+
+    @keyframes floatIcon {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    /* Typing Cursor */
+    .cursor-blink {
+      display: inline-block;
+      width: 3px;
+      height: 0.9em;
+      background: #22d3ee;
+      margin-left: 6px;
+      vertical-align: middle;
+      border-radius: 2px;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Thank You Card Icon Hover */
+    .thank-you-box:hover i {
+      transform: scale(1.2) rotate(-6deg);
+    }
+    .thank-you-box i {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #05070e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(to bottom, #4f46e5, #06b6d4);
+      border-radius: 9999px;
+    }
+
+    /* Loading Overlay */
+    #page-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: #05070e;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    #page-loader.hidden-loader {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-ring {
+      width: 56px;
+      height: 56px;
+      border-radius: 9999px;
+      border: 3px solid rgba(99, 102, 241, 0.18);
+      border-top-color: #22d3ee;
+      border-right-color: #a855f7;
+      animation: spinLoader 0.85s linear infinite;
+      box-shadow: 0 0 28px rgba(34, 211, 238, 0.25);
+    }
+
+    @keyframes spinLoader {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+  <!-- Preloader -->
+  <div id="page-loader">
+    <div class="relative flex items-center justify-center">
+      <div class="loader-ring"></div>
+      <img src="/image/icon.png" alt="Vinss API'S" class="absolute w-9 h-9 rounded-full object-cover shadow-lg shadow-cyan-500/30" />
+    </div>
+    <p class="font-mono text-xs tracking-[0.25em] uppercase text-cyan-300/90 animate-pulse">Vinss API'S</p>
+  </div>
+
+  <!-- Background Effects -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="cyber-grid"></div>
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Navbar -->
+  <nav class="fixed top-0 left-0 right-0 z-30 border-b border-white/10 bg-[#05070e]/70 backdrop-blur-xl">
+    <div class="max-w-5xl mx-auto px-5 py-3.5 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5 group">
+        <img src="/image/icon.png" alt="Vinss API'S" class="w-9 h-9 rounded-xl object-cover border border-cyan-400/35 shadow-lg shadow-cyan-500/20 group-hover:scale-110 transition-transform duration-300" />
+        <span class="font-extrabold text-lg tracking-tight text-white">Vinss <span class="gradient-text">API'S</span></span>
+      </a>
+      <div class="flex items-center gap-3">
+        <span class="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs font-semibold">
+          <span class="pulse-dot"></span> Server Online
+        </span>
+        <a href="/docs" class="px-4 py-1.5 rounded-lg text-xs font-semibold text-white bg-white/10 hover:bg-cyan-500/20 border border-white/15 hover:border-cyan-400/50 transition-all duration-300 flex items-center gap-1.5">
+          <i class="fas fa-book-open text-[11px]"></i> Docs
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="relative z-10 max-w-4xl mx-auto px-5 pt-28 pb-24">
+    <!-- Hero Section -->
+    <section class="text-center mb-14">
+      <div class="hero-enter mb-5 flex justify-center">
+        <img src="/image/logo.jpg" alt="Vinss API'S Logo" class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover border border-cyan-400/35 shadow-[0_0_35px_rgba(34,211,238,0.28)] float-slow" />
+      </div>
+      <div class="hero-enter inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-400/25 text-cyan-300 text-xs font-mono mb-6">
+        <span class="pulse-dot"></span>
+        <span>v2.0 • Fast • Modern • Ready</span>
+      </div>
+
+      <h1 class="hero-enter delay-1 text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-tight mb-5">
+        WELCOME TO<br />
+        <span class="gradient-text">VINSS API'S</span><span class="cursor-blink"></span>
+      </h1>
+
+      <p id="endpoint-text" class="hero-enter delay-2 max-w-xl mx-auto text-sm sm:text-base text-slate-400 mb-8 leading-relaxed">
+        Simple API with easy and minimalistic integration for WhatsApp Bot Developers.
+        <span class="block mt-2 text-slate-200 font-semibold">
+          Currently serving
+          <span id="total-endpoint" class="font-mono text-cyan-400 px-2 py-0.5 rounded-md bg-cyan-500/10 border border-cyan-500/25 mx-1">0</span>
+          active endpoints.
+        </span>
+      </p>
+
+      <!-- Action Buttons -->
+      <div class="hero-enter delay-3 flex flex-wrap justify-center gap-4">
+        <a href="/docs" class="btn-glow text-white font-semibold px-7 py-3 rounded-xl flex items-center gap-2.5 text-sm">
+          <i class="fas fa-rocket"></i>
+          <span>Explore API'S</span>
+          <i class="fas fa-arrow-right text-xs"></i>
+        </a>
+        <a href="https://kahfi-aja.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-outline-glass text-slate-100 font-semibold px-7 py-3 rounded-xl flex items-center gap-2.5 text-sm">
+          <i class="far fa-comments text-cyan-400"></i>
+          <span>Contact Dev</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Stats Boxes -->
+    <section class="mb-16 reveal" id="status-boxes">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div id="status" class="glass-card rounded-2xl p-5 text-center">
+          <div class="w-11 h-11 mx-auto mb-3 rounded-xl bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center float-slow">
+            <i class="fas fa-globe text-lg text-emerald-400"></i>
+          </div>
+          <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Status</p>
+          <p class="text-sm sm:text-base font-bold text-emerald-300 mt-1 flex items-center justify-center gap-2">
+            <span class="pulse-dot"></span> Aktif
+          </p>
+        </div>
+
+        <div id="battery" class="glass-card rounded-2xl p-5 text-center">
+          <div class="w-11 h-11 mx-auto mb-3 rounded-xl bg-cyan-500/15 border border-cyan-400/25 flex items-center justify-center float-slow" style="animation-delay:0.4s">
+            <i class="fas fa-battery-full text-lg text-cyan-400"></i>
+          </div>
+          <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Baterai</p>
+          <p class="text-sm sm:text-base font-bold text-white mt-1 font-mono" id="battery-text">100%</p>
+        </div>
+
+        <div id="clock" class="glass-card rounded-2xl p-5 text-center">
+          <div class="w-11 h-11 mx-auto mb-3 rounded-xl bg-indigo-500/15 border border-indigo-400/25 flex items-center justify-center float-slow" style="animation-delay:0.8s">
+            <i class="far fa-clock text-lg text-indigo-400"></i>
+          </div>
+          <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Waktu</p>
+          <p class="text-sm sm:text-base font-bold text-white mt-1 font-mono" id="current-time">00:00:00</p>
+        </div>
+
+        <div id="ip-address" class="glass-card rounded-2xl p-5 text-center">
+          <div class="w-11 h-11 mx-auto mb-3 rounded-xl bg-purple-500/15 border border-purple-400/25 flex items-center justify-center float-slow" style="animation-delay:1.2s">
+            <i class="fas fa-server text-lg text-purple-400"></i>
+          </div>
+          <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">IP Address</p>
+          <p class="text-xs sm:text-sm font-bold text-white mt-1 font-mono truncate" id="ip-text">Detecting...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Info Section -->
+    <section class="space-y-5 mb-16">
+      <div class="reveal glass-card rounded-2xl p-6 sm:p-7">
+        <div class="flex items-start gap-4">
+          <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-400/25 flex items-center justify-center shrink-0">
+            <i class="fas fa-info-circle text-cyan-400 text-lg"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-lg text-white mb-2">Apa itu API?</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              API (Application Programming Interface) adalah seperangkat aturan dan protokol yang memungkinkan dua sistem atau aplikasi berkomunikasi satu sama lain.
+            </p>
+            <ul class="mt-3 space-y-2 text-sm text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <i class="fas fa-chevron-right text-cyan-400 text-xs mt-1.5"></i>
+                <span><strong class="text-white">Contoh:</strong> Ketika bot WhatsApp meminta informasi cuaca, ia menggunakan API BMKG.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fas fa-chevron-right text-cyan-400 text-xs mt-1.5"></i>
+                <span><strong class="text-white">Fungsi:</strong> Membuat pengembangan aplikasi lebih mudah tanpa harus membangun semua fitur dari awal.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal glass-card rounded-2xl p-6 sm:p-7">
+        <div class="flex items-start gap-4">
+          <div class="w-11 h-11 rounded-xl bg-indigo-500/15 border border-indigo-400/25 flex items-center justify-center shrink-0">
+            <i class="fas fa-robot text-indigo-400 text-lg"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-lg text-white mb-2">Mengapa API Berguna untuk Bot?</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Bot dapat melakukan lebih banyak hal dengan bantuan API, seperti:
+            </p>
+            <ul class="mt-3 space-y-2 text-sm text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <i class="fas fa-check-circle text-indigo-400 text-xs mt-1.5"></i>
+                <span><strong class="text-white">Data Terstruktur:</strong> API mengembalikan format data terstruktur (seperti JSON atau XML), membuat bot lebih mudah untuk mengurai dan mengekstrak informasi.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fas fa-check-circle text-indigo-400 text-xs mt-1.5"></i>
+                <span><strong class="text-white">Tugas Otomatis:</strong> Bot dapat mengotomatisasi tugas-tugas berulang seperti mengambil data, berinteraksi dengan database, atau mengirim notifikasi.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fas fa-check-circle text-indigo-400 text-xs mt-1.5"></i>
+                <span><strong class="text-white">Komunikasi Antar Sistem:</strong> Menghubungkan dan mengkoordinasikan aksi antar perangkat lunak seperti e-commerce, CRM, atau inventori.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal glass-card rounded-2xl p-6 sm:p-7">
+        <div class="flex items-start gap-4">
+          <div class="w-11 h-11 rounded-xl bg-purple-500/15 border border-purple-400/25 flex items-center justify-center shrink-0">
+            <i class="fas fa-rocket text-purple-400 text-lg"></i>
+          </div>
+          <div class="w-full">
+            <h3 class="font-bold text-lg text-white mb-2">Alasan Menggunakan REST API</h3>
+            <p class="text-sm text-slate-400 mb-4">Beberapa keunggulan menggunakan <span class="text-white font-semibold">Vinss API'S</span>:</p>
+            <div class="grid sm:grid-cols-2 gap-3 text-sm text-slate-300">
+              <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/[0.03] border border-white/5">
+                <i class="fas fa-clock text-cyan-400"></i> Menghemat waktu & usaha
+              </div>
+              <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/[0.03] border border-white/5">
+                <i class="fas fa-check-double text-emerald-400"></i> Siap digunakan langsung
+              </div>
+              <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/[0.03] border border-white/5">
+                <i class="fas fa-gem text-purple-400"></i> Fitur premium & unik
+              </div>
+              <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/[0.03] border border-white/5">
+                <i class="fas fa-store text-indigo-400"></i> Cocok untuk bisnis jasa
+              </div>
+              <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/[0.03] border border-white/5 sm:col-span-2">
+                <i class="fas fa-sync-alt text-cyan-400"></i> Dukungan & pembaruan secara teratur
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Special Thank You -->
+    <section class="reveal mb-14">
+      <h3 class="text-2xl font-extrabold text-center text-white mb-7 tracking-tight">
+        Special <span class="gradient-text">Thank You</span>
+      </h3>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="thank-you-box glass-card rounded-2xl p-5 flex flex-col items-center justify-center text-center">
+          <i class="fas fa-pray text-2xl text-cyan-400 mb-2.5"></i>
+          <span class="text-sm font-semibold text-slate-200">Allah SWT</span>
+        </div>
+        <div class="thank-you-box glass-card rounded-2xl p-5 flex flex-col items-center justify-center text-center">
+          <i class="fas fa-hand-holding-heart text-2xl text-emerald-400 mb-2.5"></i>
+          <span class="text-sm font-semibold text-slate-200">Nabi Muhammad SAW</span>
+        </div>
+        <div class="thank-you-box glass-card rounded-2xl p-5 flex flex-col items-center justify-center text-center">
+          <i class="fas fa-user-friends text-2xl text-indigo-400 mb-2.5"></i>
+          <span class="text-sm font-semibold text-slate-200">Orang Tua</span>
+        </div>
+        <div class="thank-you-box glass-card rounded-2xl p-5 flex flex-col items-center justify-center text-center">
+          <i class="fas fa-code text-2xl text-purple-400 mb-2.5"></i>
+          <span class="text-sm font-semibold text-slate-200">Semua Developer</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="reveal text-center pt-6 border-t border-white/10 text-xs text-slate-500">
+      <p>© <span id="year">2026</span> <span class="text-slate-300 font-semibold">Vinss API'S</span>. Crafted with modern animations.</p>
+    </footer>
+  </main>
+
+  <!-- WhatsApp Channel Promo Popup Window -->
+  <div id="wa-modal" class="wa-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="wa-modal-title">
+    <div class="wa-modal-card p-6 sm:p-7 text-center">
+      <button id="wa-modal-close" aria-label="Tutup jendela"
+        class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 text-slate-400 hover:text-white flex items-center justify-center transition-all duration-200 hover:rotate-90">
+        <i class="fas fa-times text-sm"></i>
+      </button>
+
+      <div class="wa-pulse-ring w-16 h-16 mx-auto mb-4 rounded-2xl bg-emerald-500/20 border border-emerald-400/45 flex items-center justify-center shadow-[0_0_28px_rgba(16,185,129,0.3)]">
+        <i class="fab fa-whatsapp text-4xl text-emerald-400"></i>
+      </div>
+
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[10px] font-mono font-bold uppercase tracking-wider mb-3">
+        <span class="pulse-dot"></span> Info Update Resmi
+      </div>
+
+      <h3 id="wa-modal-title" class="text-2xl font-extrabold text-white tracking-tight mb-2">
+        Gabung Channel WhatsApp!
+      </h3>
+      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5">
+        Dapatkan informasi update terbaru <span class="text-emerald-300 font-semibold">Vinss API'S</span> langsung ke WhatsApp kamu — gratis & anti spam.
+      </p>
+
+      <div class="text-left space-y-2 mb-6 bg-white/[0.03] border border-white/10 rounded-xl p-3.5 text-xs text-slate-300">
+        <div class="flex items-center gap-2.5">
+          <i class="fas fa-check-circle text-emerald-400"></i>
+          <span>Info endpoint & fitur baru lebih awal</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <i class="fas fa-check-circle text-emerald-400"></i>
+          <span>Notifikasi maintenance & perbaikan bug</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <i class="fas fa-check-circle text-emerald-400"></i>
+          <span>Changelog & pengumuman resmi server</span>
+        </div>
+      </div>
+
+      <a id="wa-channel-link" href="https://whatsapp.com/channel/0029Vax4ADpI1rcZh3aveq1e" target="_blank" rel="noopener noreferrer"
+        class="btn-wa w-full text-white font-bold text-sm py-3 rounded-xl flex items-center justify-center gap-2.5">
+        <i class="fab fa-whatsapp text-lg"></i>
+        <span>Join Channel WhatsApp</span>
+        <i class="fas fa-arrow-right text-xs"></i>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Hide Preloader
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('page-loader').classList.add('hidden-loader');
+      }, 450);
+    });
+
+    // Particle Network Canvas
+    (function () {
+      const canvas = document.getElementById('bg-canvas');
+      const ctx = canvas.getContext('2d');
+      let w, h, particles;
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const count = Math.min(55, Math.floor(window.innerWidth / 24));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        r: Math.random() * 2 + 1
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          if (p.y < 0 || p.y > h) p.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(34, 211, 238, 0.55)';
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const q = particles[j];
+            const dx = p.x - q.x;
+            const dy = p.y - q.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 130) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.strokeStyle = `rgba(99, 102, 241, ${(1 - dist / 130) * 0.22})`;
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+
+    // Scroll Reveal Observer
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Battery Status (safe fallback)
+    if (navigator.getBattery) {
+      navigator.getBattery().then((battery) => {
+        const updateBattery = () => {
+          const pct = Math.round(battery.level * 100);
+          document.getElementById('battery-text').textContent = `${pct}%${battery.charging ? ' ⚡' : ''}`;
+        };
+        updateBattery();
+        battery.addEventListener('levelchange', updateBattery);
+        battery.addEventListener('chargingchange', updateBattery);
+      }).catch(() => {});
+    }
+
+    // Real-Time Clock
+    function updateTime() {
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const seconds = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('current-time').textContent = `${hours}:${minutes}:${seconds}`;
+    }
+    updateTime();
+    setInterval(updateTime, 1000);
+
+    // Fetch IP Address
+    fetch('https://api.ipify.org?format=json')
+      .then((res) => res.json())
+      .then((data) => {
+        document.getElementById('ip-text').textContent = data.ip;
+      })
+      .catch(() => {
+        document.getElementById('ip-text').textContent = '127.0.0.1';
+      });
+
+    // Animated Counter for Endpoints
+    function animateCount(el, target) {
+      const duration = 1200;
+      const start = performance.now();
+      function step(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.floor(eased * target);
+        if (progress < 1) requestAnimationFrame(step);
+        else el.textContent = target;
+      }
+      requestAnimationFrame(step);
+    }
+
+    fetch('./endpoints')
+      .then((res) => res.json())
+      .then((data) => {
+        const el = document.getElementById('total-endpoint');
+        animateCount(el, Number(data.totalfitur) || 0);
+      })
+      .catch(() => {
+        document.getElementById('total-endpoint').textContent = '—';
+      });
+
+    // WhatsApp Promo Popup Window
+    const waModal = document.getElementById('wa-modal');
+    const waCloseBtn = document.getElementById('wa-modal-close');
+
+    function openWaModal() {
+      waModal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeWaModal() {
+      waModal.classList.remove('show');
+      document.body.style.overflow = '';
+    }
+
+    window.addEventListener('load', () => {
+      setTimeout(openWaModal, 1100);
+    });
+
+    waCloseBtn.addEventListener('click', closeWaModal);
+    waModal.addEventListener('click', (e) => {
+      if (e.target === waModal) closeWaModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && waModal.classList.contains('show')) closeWaModal();
+    });
+  </script>
+</body>
+</html>

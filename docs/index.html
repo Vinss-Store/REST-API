@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link id="api-icon" rel="icon" href="/image/icon.png" type="image/png" />
+  <title id="api-title">Vinss API'S</title>
+  <link rel="stylesheet" href="/tailwind.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <link href="/styles.css" rel="stylesheet" />
+</head>
+<body class="min-h-screen antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+  <!-- Preloader -->
+  <div id="page-loader" class="page-loader">
+    <div class="relative flex items-center justify-center">
+      <div class="loader"></div>
+      <img src="/image/icon.png" alt="Vinss API'S" class="absolute w-8 h-8 rounded-full object-cover shadow-lg shadow-cyan-500/30" />
+    </div>
+    <p class="font-mono text-xs tracking-[0.25em] uppercase text-cyan-300/90 animate-pulse mt-4">Vinss API'S</p>
+  </div>
+
+  <!-- Animated Background -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="cyber-grid"></div>
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Navbar -->
+  <nav class="fixed top-0 left-0 right-0 z-30 border-b border-white/10 bg-[#05070e]/75 backdrop-blur-xl">
+    <div class="max-w-4xl mx-auto px-5 py-3.5 flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <a href="/" class="flex items-center gap-2.5 group">
+          <img src="/image/icon.png" alt="Vinss API'S" class="w-9 h-9 rounded-xl object-cover border border-cyan-400/35 shadow-lg shadow-cyan-500/20 group-hover:scale-110 transition-transform duration-300" />
+          <span id="nav-brand" class="text-base sm:text-lg font-extrabold tracking-tight text-white">Vinss <span class="gradient-text">API'S</span></span>
+        </a>
+        <span class="hidden sm:inline-flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">
+          <span class="pulse-dot"></span> Online!
+        </span>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="/" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-all duration-200 flex items-center gap-1.5">
+          <i class="fas fa-home text-[11px]"></i> Home
+        </a>
+        <a id="api-info" href="https://whatsapp.com/channel/0029Vax4ADpI1rcZh3aveq1e" target="_blank" rel="noopener noreferrer"
+           class="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 hover:bg-emerald-500 hover:text-white flex items-center justify-center transition-all duration-300 hover:scale-110"
+           title="WhatsApp Channel">
+          <i class="fab fa-whatsapp text-base"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <div class="relative z-10 px-4 sm:px-6 max-w-4xl mx-auto pt-24 pb-16">
+    <!-- Hero Banner -->
+    <div id="banner" class="banner-card rounded-2xl p-6 sm:p-8 mb-7 hero-enter">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="flex flex-wrap items-center gap-3.5">
+          <img src="/image/logo.jpg" alt="Vinss API'S Logo" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-cover border border-cyan-400/35 shadow-[0_0_24px_rgba(34,211,238,0.22)] shrink-0" />
+          <h2 id="api-name" class="text-3xl sm:text-4xl font-extrabold gradient-text tracking-tight">Vinss API'S</h2>
+          <span class="bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-semibold px-3 py-1 rounded-full">
+            Documentation
+          </span>
+        </div>
+        <div id="endpoint-badge" class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 text-xs font-mono">
+          <i class="fas fa-layer-group"></i>
+          <span id="total-count">0</span> endpoints
+        </div>
+      </div>
+
+      <p id="api-desc" class="text-sm text-slate-300 mb-2 max-w-2xl leading-relaxed">
+        Simple API with easy and minimalistic integration for WhatsApp Bot Developers.
+      </p>
+      <p class="text-xs text-slate-400 mb-5">Explore, filter, and test every endpoint live right from your browser.</p>
+
+      <div class="flex flex-wrap items-center gap-2 mb-5">
+        <span class="text-xs text-slate-400 font-medium">Base URL:</span>
+        <div class="inline-flex items-center gap-2 bg-[#05070e]/70 border border-white/10 rounded-lg px-3 py-1.5">
+          <code id="base-url" class="text-xs text-cyan-300 font-mono"></code>
+          <button id="copy-base-url" class="text-slate-400 hover:text-cyan-300 transition-colors" title="Copy Base URL">
+            <i class="far fa-copy text-xs"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-white/10 flex flex-wrap justify-between items-center gap-3">
+        <div id="api-links" class="flex flex-wrap gap-3 text-xs text-slate-300"></div>
+        <span id="api-copyright" class="text-xs text-slate-500">© 2026 Vinss API'S. All rights reserved.</span>
+      </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="relative w-full mb-4 hero-enter delay-1">
+      <div class="search-wrapper flex items-center rounded-xl bg-[#0b1020]/80 backdrop-blur-xl border border-white/10 px-4 py-3 transition-all duration-300">
+        <span class="material-icons text-cyan-400/80 mr-3 text-xl">search</span>
+        <input
+          type="text"
+          id="api-search"
+          class="w-full bg-transparent text-sm text-slate-100 placeholder-slate-500 focus:outline-none"
+          placeholder="Search API endpoints by name or description..."
+        />
+        <button id="clear-search" class="hidden text-slate-400 hover:text-white mr-2 transition-colors" title="Clear search">
+          <span class="material-icons text-lg">close</span>
+        </button>
+        <kbd class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-mono text-slate-400 bg-white/5 border border-white/10 rounded">/</kbd>
+      </div>
+      <div id="search-meta" class="hidden mt-2 text-xs text-slate-400 px-1"></div>
+    </div>
+
+    <!-- Category Filter Pills -->
+    <div id="category-filters" class="flex gap-2 overflow-x-auto pb-2 mb-6 no-scrollbar hero-enter delay-2"></div>
+
+    <!-- Endpoints Content -->
+    <div class="tab-content space-y-8" id="api-content"></div>
+
+    <!-- Empty Search State -->
+    <div id="empty-state" class="hidden text-center py-16 glass-card rounded-2xl">
+      <i class="fas fa-search text-3xl text-slate-600 mb-3"></i>
+      <p class="text-slate-300 font-semibold">No endpoints found</p>
+      <p class="text-xs text-slate-500 mt-1">Try another keyword or clear your filter.</p>
+    </div>
+  </div>
+
+  <!-- Interactive API Test Modal -->
+  <div id="api-modal" class="fixed inset-0 z-50 hidden overflow-y-auto overflow-x-hidden flex items-center justify-center p-4 sm:p-6 transition-opacity duration-250 ease-out opacity-0">
+    <div id="modal-backdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm opacity-0 transition-opacity duration-250 ease-out"></div>
+    <div id="modal-card" class="relative z-10 w-full max-w-xl mx-auto p-6 sm:p-7 my-auto transform scale-95 translate-y-3 opacity-0 transition-all duration-300 ease-out rounded-2xl modal-surface">
+      <div class="flex justify-between items-start gap-3 mb-2">
+        <div class="flex items-center flex-wrap gap-2">
+          <span id="api-method" class="px-2.5 py-1 text-[11px] font-bold font-mono bg-cyan-500/15 border border-cyan-400/35 text-cyan-300 rounded-md">GET</span>
+          <h3 class="text-xl font-bold text-white" id="modal-title">API Request</h3>
+        </div>
+        <button id="close-modal" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white flex items-center justify-center transition-all duration-200 hover:rotate-90">
+          <span class="material-icons text-lg">close</span>
+        </button>
+      </div>
+
+      <p id="api-description" class="text-xs text-slate-400 mb-5 leading-relaxed">Please try the request</p>
+
+      <div id="params-container" class="mb-5 space-y-3"></div>
+
+      <div id="url-display-wrap" class="hidden mb-4">
+        <div class="flex items-center justify-between gap-2 p-3 bg-[#05070e]/80 border border-white/10 rounded-xl">
+          <div id="url-display-text" class="text-[11px] font-mono text-cyan-300 break-all"></div>
+          <button id="copy-url-btn" class="shrink-0 text-slate-400 hover:text-cyan-300 transition-colors p-1" title="Copy Request URL">
+            <i class="far fa-copy text-xs"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button id="submit-api" class="btn-glow text-white font-semibold px-5 py-2.5 text-sm rounded-xl flex items-center gap-2">
+          <i class="fas fa-play text-xs"></i> Execute
+        </button>
+        <button id="back-params-btn" class="hidden px-4 py-2.5 text-xs font-semibold text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl transition-all duration-200">
+          <i class="fas fa-sliders-h mr-1.5"></i> Edit Params
+        </button>
+      </div>
+
+      <div id="response-container" class="mt-5 hidden">
+        <div class="flex items-center justify-between mb-2.5">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Response</h4>
+          <div class="flex items-center gap-2">
+            <span id="response-status" class="px-2.5 py-0.5 text-[11px] font-mono font-semibold bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 rounded-md">200</span>
+            <span id="response-time" class="text-[11px] font-mono text-slate-400">0ms</span>
+            <button id="copy-response-btn" class="hidden px-2 py-0.5 text-[11px] font-medium text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 rounded-md transition-colors">
+              <i class="far fa-copy mr-1"></i>Copy
+            </button>
+          </div>
+        </div>
+        <div id="response-data" class="bg-[#05070e]/90 p-4 text-xs font-mono overflow-auto max-h-72 border border-white/10 rounded-xl text-slate-200"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-xl bg-slate-900/95 border border-cyan-400/35 text-cyan-200 text-xs font-semibold shadow-2xl transform translate-y-16 opacity-0 transition-all duration-300 pointer-events-none">
+    Copied!
+  </div>
+
+  <script src="/script.js"></script>
+</body>
+</html>
